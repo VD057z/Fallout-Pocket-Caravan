@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Караван - Fallout New Vegas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1>🎴 КАРАВАН</h1>
+                <div class="player-info">
+                    <span>Крышки: <span id="player-caps">1000</span></span>
+                </div>
+                
+                <div class="difficulty-selection">
+                    <h2>Выберите сложность:</h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="diff-name">Простой</span>
+                            <span class="diff-info">Ставка: 0 | Выигрыш: 30</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <span class="diff-name">Средний</span>
+                            <span class="diff-info">Ставка: 100 | Выигрыш: 300</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="diff-name">Сложный</span>
+                            <span class="diff-info">Ставка: 500 | Выигрыш: 1400</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="very-hard">
+                            <span class="diff-name">Очень сложный</span>
+                            <span class="diff-info">Ставка: 1000 | Выигрыш: 3000</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="menu-buttons">
+                    <button id="shop-btn">Магазин карт</button>
+                    <button id="deck-btn">Управление колодой</button>
+                    <button id="rules-btn">Правила игры</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span>Крышки: <span id="game-caps">1000</span></span>
+                    <span>Сложность: <span id="game-difficulty">-</span></span>
+                    <span>Раунд: <span id="current-round">1</span></span>
+                </div>
+                <button id="menu-btn">В меню</button>
+            </div>
+
+            <div class="game-board">
+                <!-- Караваны оппонента -->
+                <div class="opponent-side">
+                    <h3>Караваны оппонента</h3>
+                    <div class="caravans-container">
+                        <div class="caravan" id="opponent-caravan-1">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                        <div class="caravan" id="opponent-caravan-2">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                        <div class="caravan" id="opponent-caravan-3">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Центральная линия -->
+                <div class="center-line"></div>
+
+                <!-- Караваны игрока -->
+                <div class="player-side">
+                    <h3>Ваши караваны</h3>
+                    <div class="caravans-container">
+                        <div class="caravan" id="player-caravan-1" data-caravan="1">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                        <div class="caravan" id="player-caravan-2" data-caravan="2">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                        <div class="caravan" id="player-caravan-3" data-caravan="3">
+                            <div class="caravan-cards"></div>
+                            <div class="caravan-info">Очки: 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Рука игрока -->
+            <div class="player-hand">
+                <h3>Ваша рука</h3>
+                <div id="hand-cards" class="hand-cards"></div>
+                <div class="action-buttons">
+                    <button id="discard-btn">Сбросить карту</button>
+                    <button id="end-turn-btn">Завершить ход</button>
+                </div>
+            </div>
+
+            <!-- Сообщения -->
+            <div id="message-box" class="message-box"></div>
+        </div>
+
+        <!-- Магазин -->
+        <div id="shop-screen" class="screen">
+            <div class="shop-content">
+                <h2>🛒 Магазин карт</h2>
+                <div class="shop-info">
+                    <span>Крышки: <span id="shop-caps">1000</span></span>
+                </div>
+                
+                <div class="shop-items">
+                    <div class="shop-item">
+                        <div class="card-shop">?</div>
+                        <p>Случайная карта</p>
+                        <button class="buy-btn" data-price="100">Купить за 100 крышек</button>
+                    </div>
+                </div>
+                
+                <button id="shop-back-btn">Назад в меню</button>
+            </div>
+        </div>
+
+        <!-- Правила -->
+        <div id="rules-screen" class="screen">
+            <div class="rules-content">
+                <h2>📋 Правила игры Караван</h2>
+                <div class="rules-text">
+                    <h3>Цель игры:</h3>
+                    <p>Продать 2 из 3 своих караванов. Караван считается проданным, когда его стоимость составляет от 21 до 26 очков.</p>
+                    
+                    <h3>Как играть:</h3>
+                    <ul>
+                        <li>В начале игры создайте 3 каравана, положив по одной карте в каждый</li>
+                        <li>Второй картой задается направление каравана (возрастание/убывание)</li>
+                        <li>Последующие карты должны соответствовать направлению ИЛИ масти первой карты</li>
+                        <li>Нельзя класть карты одинакового номинала подряд</li>
+                    </ul>
+                    
+                    <h3>Особые карты:</h3>
+                    <ul>
+                        <li><strong>Валет</strong> - сбрасывает карту и все прикрепленные картинки</li>
+                        <li><strong>Дама</strong> - меняет направление и масть каравана</li>
+                        <li><strong>Король</strong> - удваивает значение карты</li>
+                        <li><strong>Джокер</strong> - убирает все карты того же достоинства/масти</li>
+                    </ul>
+                </div>
+                <button id="rules-back-btn">Назад</button>
+            </div>
+        </div>
+
+        <!-- Результат игры -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <h2 id="result-title">Результат игры</h2>
+                <p id="result-message"></p>
+                <div class="result-buttons">
+                    <button id="play-again-btn">Играть снова</button>
+                    <button id="main-menu-btn">Главное меню</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
